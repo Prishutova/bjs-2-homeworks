@@ -28,7 +28,7 @@ function calculateTotalMortgage(percent, contribution, amount, countMonths) {
 	const body = amount - contribution;
 
 	if (body <= 0) {
-		return Number(contribution.toFixed(2));
+		return 0;
 	}
 
 	let payment;
@@ -39,7 +39,7 @@ function calculateTotalMortgage(percent, contribution, amount, countMonths) {
 		payment = body * (monthlyRate + monthlyRate / ((1 + monthlyRate) ** countMonths - 1));
 	}
 
-	const total = contribution + payment * countMonths;
+	const total = payment * countMonths;
 
 	return Number(total.toFixed(2));
 }
