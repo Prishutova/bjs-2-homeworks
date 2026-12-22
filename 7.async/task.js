@@ -3,7 +3,7 @@
 class AlarmClock {
 	constructor() {
 		this.alarmCollection = [];
-		this.intervalId = undefined;
+		this.intervalId = null;
 	}
 
 	addClock(time, callback) {
@@ -15,7 +15,6 @@ class AlarmClock {
 
 		if (hasTheSameTime) {
 			console.warn("Уже присутствует звонок на это же время");
-			return;
 		}
 
 		this.alarmCollection.push({
